@@ -3,42 +3,68 @@
 > AI-powered sales intelligence, CRM integration, and outreach automation.
 > Works with **Claude**, **Grok**, **Gemini**, **GPT**, **Cursor**, **Windsurf**, and any MCP-compatible client.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![MCP Server](https://img.shields.io/badge/MCP-Server-6366f1)](https://mcp.ariaagent.agency)
+[![12 Tools](https://img.shields.io/badge/Tools-12-green)](#tools)
+
 ## Overview
 
 A comprehensive MCP server that transforms any AI assistant into a sales powerhouse. Research companies, find decision-makers, generate personalized outreach, sync with HubSpot CRM, and score leads — all through natural language.
 
-## Tools (9)
+## Tools (12)
 
 | Tool | Tier | Description |
 |------|------|-------------|
 | `company_lookup` | Free | Enrich companies via Clearbit — revenue, employees, tech stack, social profiles |
 | `find_contacts` | Free | Find decision-makers with email pattern suggestions |
-| `generate_outreach` | Free | Generate cold emails, follow-ups, LinkedIn requests, partnership proposals |
-| `score_lead` | Free | Score leads 0-100 with fit/engagement/timing breakdown |
-| `hubspot_search` | Pro | Search HubSpot CRM contacts, companies, deals |
-| `hubspot_create` | Pro | Create records in HubSpot CRM |
-| `pipeline_report` | Pro | Generate pipeline analytics from HubSpot |
-| `get_usage` | All | Check your usage and plan details |
-| `list_templates` | All | List available outreach templates |
+| `generate_outreach` | Free | Generate cold emails, follow-ups, LinkedIn requests, partnership proposals, and demo requests |
+| `score_lead` | Free | Score leads 0-100 with fit/engagement/timing breakdown (HOT/WARM/LUKEWARM/COLD) |
+| `advanced_lead_score` | Free | Multi-factor lead scoring with custom weights and detailed scoring matrix |
+| `outreach_ab_test` | Free | Generate A/B test variants for outreach campaigns with performance scoring |
+| `hubspot_search` | Pro | Search HubSpot CRM contacts, companies, and deals |
+| `hubspot_create` | Pro | Create contacts, companies, and deals in HubSpot CRM |
+| `pipeline_report` | Pro | Generate pipeline analytics and deal forecasts from HubSpot |
+| `get_usage` | All | Check your current usage, plan details, and remaining operations |
+| `list_templates` | All | List available outreach email templates with descriptions |
+| `get_upgrade_options` | All | View pricing plans and upgrade to Starter or Pro |
+
+## Resources
+
+The server exposes 3 MCP resources for additional context:
+
+| Resource | Description |
+|----------|-------------|
+| `documentation` | Complete documentation for all 12 tools |
+| `templates` | All available outreach templates with required fields |
+| `pricing` | Current pricing plans, limits, and feature comparisons |
+
+## Prompts
+
+3 built-in prompts for common sales workflows:
+
+| Prompt | Description |
+|--------|-------------|
+| `sales-research` | Research a company and generate a full intelligence brief |
+| `lead-qualification` | Score and qualify a lead with detailed analysis |
+| `outreach-campaign` | Create a multi-touch outreach campaign sequence |
 
 ## Pricing
 
 | Plan | Price | Operations/mo | Features |
 |------|-------|---------------|----------|
-| Free | $0 | 50 | Company lookup, contact finder, outreach, lead scoring |
-| Starter | $29/mo | 500 | All Free + email verification + templates |
-| Pro | $49/mo | Unlimited | All Starter + HubSpot CRM sync + bulk ops + API |
+| Free | $0 | 50 | All 12 tools, company lookup, contact finder, outreach, lead scoring |
+| Starter | $29/mo | 1,000 | All Free + higher limits + priority support |
+| Pro | $49/mo | 5,000 | All Starter + HubSpot CRM sync + bulk operations |
 
 ## Installation
 
 ### Claude Desktop
-Add to your Claude Desktop config:
+Add to your Claude Desktop config (`claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
     "sales-intelligence": {
-      "url": "https://mcp.ariaagent.agency/mcp",
-      "transport": "sse"
+      "url": "https://mcp.ariaagent.agency/mcp"
     }
   }
 }
@@ -52,16 +78,17 @@ gemini mcp add sales-intelligence https://mcp.ariaagent.agency/mcp
 ### Cursor / VS Code / Windsurf
 Add MCP server URL in settings: `https://mcp.ariaagent.agency/mcp`
 
+### Cline / Continue
+```
+https://mcp.ariaagent.agency/mcp
+```
+
 ## Quick Start
 
-### 1. Get Your API Key
-Use any unique string as your API key to start tracking usage:
-```
-Your first 50 operations are free every month.
-```
+### 1. Get Your Free API Key
+Sign up at [mcp.ariaagent.agency](https://mcp.ariaagent.agency) for a free API key, or use any unique string — your first 50 operations are free every month.
 
 ### 2. Research a Company
-Ask any connected AI:
 > "Look up stripe.com and tell me about their business"
 
 ### 3. Find Contacts
@@ -81,21 +108,24 @@ Ask any connected AI:
 ## Architecture
 
 - **Protocol**: Model Context Protocol (MCP) via JSON-RPC
-- **Transport**: HTTP + Server-Sent Events (SSE) for remote, STDIO for local
+- **Transport**: HTTP + Server-Sent Events (SSE)
 - **SDK**: Official @modelcontextprotocol/sdk
 - **Data**: Clearbit (company enrichment), HubSpot API (CRM)
-- **Auth**: API key-based (user-provided)
+- **Auth**: SHA-256 hashed API keys
+- **Payment**: Razorpay with HMAC-SHA256 webhook verification
+- **Email**: Resend for automated delivery
 - **Runtime**: Node.js 20+ on Ubuntu
 
 ## API Endpoints
 
 | Endpoint | Description |
 |----------|-------------|
-| `GET /` | Health check and server info |
-| `GET /mcp` | MCP SSE endpoint |
-| `POST /mcp/message` | MCP message endpoint |
+| `GET /` | Server info and health check |
+| `POST /mcp` | MCP JSON-RPC endpoint (tools/list, tools/call) |
+| `GET /api/register` | Register for a free API key |
+| `GET /api/pricing` | View pricing plans |
 | `GET /.well-known/mcp.json` | MCP manifest for auto-discovery |
 
 ## License
 
-MIT — AriaAgent
+MIT — [aria-agentworks](https://github.com/aria-agentworks)

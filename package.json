@@ -1,7 +1,7 @@
 {
   "name": "sales-intelligence-mcp",
   "version": "1.0.0",
-  "description": "Sales Intelligence MCP Server - CRM integration, lead research, and outreach for Claude, Grok, Gemini, GPT",
+  "description": "12 MCP tools for company research, lead scoring, outreach automation, and CRM sync. Works with Claude, ChatGPT, Gemini, Cursor, Windsurf, and any MCP-compatible client.",
   "main": "server.js",
   "type": "module",
   "scripts": {
@@ -19,6 +19,14 @@
   ],
   "author": "AriaAgent",
   "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/aria-agentworks/sales-intelligence-mcp.git"
+    },
+    "homepage": "https://mcp.ariaagent.agency",
+    "bugs": {
+        "url": "https://github.com/aria-agentworks/sales-intelligence-mcp/issues"
+    },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
     "cors": "^2.8.5",
