@@ -1,0 +1,244 @@
+# Reddit Post Templates
+# Each post has: title, body, subreddits, post_type (link/self)
+
+posts:
+  - id: launch_announcement
+    title: "I built a Sales Intelligence MCP server with 12 tools for Claude/GPT/Cursor - now on Smithery.ai"
+    body: |
+      Hey everyone,
+
+      I just shipped a Sales Intelligence MCP server that I've been working on for the past few weeks. It's now live on Smithery.ai and I'd love your feedback.
+
+      **What it does:**
+      12 tools that turn any AI assistant (Claude, GPT, Gemini, Cursor, Windsurf) into a sales powerhouse:
+
+      - Company Research & Enrichment - get real-time company data
+      - Lead Scoring - AI-powered lead qualification
+      - Outreach Automation - generate personalized emails
+      - CRM Sync - keep everything in sync
+      - Competitor Analysis - track competitors automatically
+      - News Monitoring - stay on top of industry news
+      - Email Finder - find verified contact emails
+      - Domain Lookup - company intelligence from any domain
+      - Sales Pipeline Management - track deals end-to-end
+      - Meeting Scheduler - automate scheduling
+      - Contact Management - organize your network
+      - Sales Forecasting - predict revenue
+
+      **Pricing:** Free tier (50 ops/mo) - no credit card needed. Paid plans start at $29/mo.
+
+      **Install:** Add to Claude Desktop, Cursor, or any MCP client in 30 seconds from Smithery:
+      https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+      **Landing page:** https://mcp.ariaagent.agency
+
+      **Open source:** https://github.com/aria-agentworks/sales-intelligence-mcp
+
+      Would love to hear what you think, especially if you're using MCPs in your workflow!
+
+      P.S. Smithery quality score: 96/100 - took a lot of work to get there 😅
+    subreddits:
+      - SaaS
+      - Entrepreneur
+      - ClaudeAI
+      - Cursor
+      - ArtificialIntelligence
+      - MCP
+      - sideproject
+    post_type: self
+    interval_days: 30
+
+  - id: developer_tools_showcase
+    title: "Showcasing my MCP server: 12 sales tools that work inside Claude, GPT, and Cursor"
+    body: |
+      Quick showcase of something I built that might be useful for fellow devs who are into AI tooling.
+
+      I created a Model Context Protocol (MCP) server that provides 12 sales intelligence tools directly inside AI assistants. Think of it as giving your AI a full sales team.
+
+      **The stack:**
+      - MCP server running on Node.js (Express)
+      - Integrated payments via Razorpay
+      - Email delivery via Resend
+      - Landing page with SEO optimization
+      - Deployed on Smithery.ai marketplace
+
+      **The 12 tools:**
+      1. enrich_company - Company research & enrichment
+      2. score_lead - AI lead scoring
+      3. generate_outreach - Personalized outreach emails
+      4. sync_crm - CRM integration
+      5. analyze_competitors - Competitor tracking
+      6. monitor_news - Industry news alerts
+      7. find_email - Email finder with verification
+      8. lookup_domain - Domain intelligence
+      9. manage_pipeline - Sales pipeline
+      10. schedule_meeting - Meeting scheduling
+      11. manage_contacts - Contact management
+      12. forecast_sales - Revenue forecasting
+
+      **Install in 30 seconds:**
+      Just add `@aria-agentworks/sales-intelligence-mcp` in your MCP client settings.
+
+      Free tier available (50 ops/month). Check it out:
+      https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+      Happy to answer any technical questions about the MCP implementation!
+    subreddits:
+      - webdev
+      - SideProject
+      - node
+      - javascript
+      - devops
+    post_type: self
+    interval_days: 21
+
+  - id: claude_desktop_use_case
+    title: "Using MCP servers with Claude Desktop for sales automation - my experience"
+    body: |
+      I wanted to share my experience building and using MCP (Model Context Protocol) servers with Claude Desktop for sales automation. It's been a game-changer for my workflow.
+
+      **Background:** MCP lets you extend Claude with custom tools. I built a server that gives Claude 12 sales intelligence capabilities.
+
+      **How I use it daily:**
+      - "Research [company name]" → Claude calls enrich_company tool, gives me a full company profile
+      - "Score this lead: [company]" → Claude runs lead_scoring and gives me a qualification report
+      - "Write an outreach email to [person] at [company]" → Claude generates personalized email using company data
+      - "Analyze [competitor]" → Claude pulls competitor intel and creates comparison
+
+      **What surprised me:**
+      - Claude is WAY better at sales tasks when it has real-time data tools
+      - The tool-calling is seamless - Claude decides which tools to use based on context
+      - I can chain multiple tools in one conversation (research → score → outreach)
+
+      **For other Claude Desktop users:**
+      You can install it from Smithery.ai - just search "sales intelligence mcp" or use the direct link:
+      https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+      There's a free tier (50 ops/month) if you want to try it out.
+
+      Would love to hear what other MCP servers people are using with Claude!
+    subreddits:
+      - ClaudeAI
+      - ChatGPT
+      - ArtificialIntelligence
+      - Productivity
+      - sales
+    post_type: self
+    interval_days: 25
+
+  - id: mcp_ecosystem_growth
+    title: "The MCP ecosystem is exploding - here's my contribution: a 12-tool Sales Intelligence server"
+    body: |
+      The Model Context Protocol ecosystem has been growing incredibly fast. I wanted to add my contribution to the mix.
+
+      I built a Sales Intelligence MCP server that's now live on Smithery.ai with a quality score of 96/100.
+
+      **Why MCP for sales?**
+      Instead of switching between 10 different SaaS tools, you can now do company research, lead scoring, outreach generation, CRM sync, and more - all through natural conversation with your AI assistant.
+
+      **Architecture decisions:**
+      - Chose Express.js for the MCP server (easy to deploy, good ecosystem)
+      - Implemented a freemium model: Free (50 ops/mo) → Starter ($29/mo) → Pro ($49/mo)
+      - Used Razorpay for payments with webhook verification
+      - Resend for transactional emails
+      - Built a landing page with SEO optimization
+      - MIT licensed, fully open source
+
+      **What I learned:**
+      - Smithery's quality scoring is rigorous (12 tool titles, proper README, badges, etc.)
+      - The MCP community on Reddit and Discord is very helpful
+      - Freemium conversion is the key challenge ahead
+
+      **Links:**
+      - Smithery: https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+      - GitHub: https://github.com/aria-agentworks/sales-intelligence-mcp
+      - Landing: https://mcp.ariaagent.agency
+
+      What MCP servers are you all building or using?
+    subreddits:
+      - MCP
+      - ClaudeAI
+      - SaaS
+      - Entrepreneur
+      - webdev
+    post_type: self
+    interval_days: 30
+
+  - id: saas_launch_learnings
+    title: "Lessons from launching my first MCP server on Smithery.ai - from idea to $0 MRR in 30 days"
+    body: |
+      I just launched my first MCP server on Smithery.ai and wanted to share the learnings, even though I haven't made any revenue yet.
+
+      **The product:** Sales Intelligence MCP server - 12 tools for company research, lead scoring, and outreach automation that work inside Claude, GPT, Cursor, and Windsurf.
+
+      **What went well:**
+      - Built the full product in ~2 weeks (Node.js + Express)
+      - Got Smithery quality score to 96/100
+      - Submitted to 5 directory sites
+      - Got PR accepted into awesome-mcp-servers
+      - Built a proper landing page with pricing
+
+      **What I'd do differently:**
+      - Start marketing BEFORE building (pre-launch audience)
+      - Build in public from day 1
+      - Create demo videos sooner
+      - Engage in MCP communities before launch
+      - Have a content calendar ready
+
+      **Current status:**
+      - Free tier: 50 operations/month
+      - Paid plans: $29/mo and $49/mo
+      - 0 paying customers (just launched)
+      - Submitted to: MCP.Directory, awesome-mcp-servers, mcp.so, Glama.ai
+
+      **Ask:** If you use MCP servers with your AI assistants, I'd love your feedback:
+      - https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+      - https://github.com/aria-agentworks/sales-intelligence-mcp
+
+      What marketing strategies worked for your MCP/SaaS launches?
+    subreddits:
+      - SaaS
+      - Entrepreneur
+      - sideproject
+      - MCP
+      - startups
+    post_type: self
+    interval_days: 30
+
+  - id: cursor_windsurf_integration
+    title: "I added 12 sales tools to Cursor and Windsurf via MCP - here's how it works"
+    body: |
+      If you're using Cursor or Windsurf for development, you can now supercharge them with sales intelligence capabilities through MCP.
+
+      **What I built:** A Sales Intelligence MCP server with 12 tools that work as native tools inside Cursor and Windsurf.
+
+      **Setup (30 seconds):**
+      1. Open Cursor/Windsurf settings
+      2. Add MCP server: `@aria-agentworks/sales-intelligence-mcp`
+      3. Done - you now have 12 new tools available
+
+      **Example workflows in Cursor:**
+      - While building a client's website → "Research this client's company" → get full company profile
+      - Before a sales call → "Score this lead and prepare talking points" → get lead report
+      - Writing client emails → "Generate outreach for [company]" → get personalized email
+      - Competitive analysis → "Analyze [competitor]" → get competitor report
+
+      **The 12 tools:**
+      enrich_company, score_lead, generate_outreach, sync_crm, analyze_competitors, monitor_news, find_email, lookup_domain, manage_pipeline, schedule_meeting, manage_contacts, forecast_sales
+
+      **Free tier:** 50 operations/month, no credit card needed.
+
+      **Links:**
+      - Install: https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+      - GitHub: https://github.com/aria-agentworks/sales-intelligence-mcp
+
+      Anyone else building MCP tools for IDE integration?
+    subreddits:
+      - Cursor
+      - Windsurf
+      - cline
+      - devtools
+      - webdev
+      - SideProject
+    post_type: self
+    interval_days: 25

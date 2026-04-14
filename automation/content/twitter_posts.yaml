@@ -1,0 +1,238 @@
+# Twitter/X Post Templates
+# Each tweet can optionally have a thread (replies)
+
+tweets:
+  - id: launch_announcement
+    text: "🚀 Just shipped my Sales Intelligence MCP server on @SmitheryAI!
+
+    12 tools that turn Claude/GPT/Cursor into a sales powerhouse:
+
+    🔍 Company Research
+    📊 Lead Scoring
+    ✉️ Outreach Automation
+    🔄 CRM Sync
+    ⚔️ Competitor Analysis
+    📰 News Monitoring
+    ...and 6 more
+
+    Free tier available (50 ops/mo)
+
+    Thread below 🧵👇"
+    thread:
+      - "1/ Why MCP for sales?
+
+        Instead of switching between 10 SaaS tools, you research companies, score leads, and generate outreach - all through conversation with your AI assistant.
+
+        It's like having a full sales team inside Claude or GPT."
+      - "2/ The 12 tools:
+
+        1. enrich_company
+        2. score_lead
+        3. generate_outreach
+        4. sync_crm
+        5. analyze_competitors
+        6. monitor_news
+        7. find_email
+        8. lookup_domain
+        9. manage_pipeline
+        10. schedule_meeting
+        11. manage_contacts
+        12. forecast_sales"
+      - "3/ Install in 30 seconds:
+
+        Claude Desktop: Settings → MCP → Add @aria-agentworks/sales-intelligence-mcp
+
+        Cursor: MCP settings → Add server
+
+        Or use Smithery:
+        https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp"
+      - "4/ Pricing:
+
+        🆓 Free: 50 operations/month
+        💰 Starter: $29/month
+        🚀 Pro: $49/month
+
+        Built with Node.js, Razorpay for payments, Resend for emails.
+
+        Open source: https://github.com/aria-agentworks/sales-intelligence-mcp"
+      - "5/ The MCP ecosystem is growing fast. More tools = more powerful AI assistants.
+
+        If you're building MCP servers, I'd love to connect.
+
+        Landing page: https://mcp.ariaagent.agency
+
+        #MCP #AI #SalesTech #Claude #GPT #Cursor"
+    tags:
+      - "#MCP"
+      - "#AI"
+      - "#SalesTech"
+      - "#Claude"
+      - "#GPT"
+      - "#SalesAutomation"
+      - "#SaaS"
+    interval_days: 14
+
+  - id: feature_spotlight_company_research
+    text: "The Company Research tool is the most used feature of my Sales Intelligence MCP 📊
+
+    Just type: 'Research [company name]' in Claude/Cursor
+
+    Get: company overview, industry, size, revenue estimate, tech stack, social profiles, recent news
+
+    Try it free → https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+    #MCP #SalesIntelligence #AI"
+    thread: []
+    tags:
+      - "#MCP"
+      - "#SalesIntelligence"
+      - "#AI"
+      - "#Claude"
+    interval_days: 5
+
+  - id: feature_spotlight_lead_scoring
+    text: "Stop manually qualifying leads. Let AI do it. 🎯
+
+    My Lead Scoring MCP tool analyzes:
+    - Company size & revenue
+    - Industry fit
+    - Technology stack
+    - Growth signals
+    - Engagement data
+
+    Outputs: Hot/Warm/Cold + score 0-100
+
+    Free tier: https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+    #Sales #MCP #AI"
+    thread: []
+    tags:
+      - "#Sales"
+      - "#MCP"
+      - "#AI"
+      - "#LeadScoring"
+    interval_days: 5
+
+  - id: feature_spotlight_outreach
+    text: "Generate personalized outreach emails in seconds with my Outreach Automation MCP tool ✉️
+
+    It pulls company data automatically and writes emails tailored to:
+    - The prospect's role & company
+    - Pain points based on industry
+    - Your product's value props
+
+    No more generic templates.
+
+    #Sales #EmailMarketing #MCP"
+    thread: []
+    tags:
+      - "#Sales"
+      - "#EmailMarketing"
+      - "#MCP"
+      - "#AI"
+    interval_days: 5
+
+  - id: mcp_ecosystem_post
+    text: "The MCP (Model Context Protocol) ecosystem in 2025 is what Chrome extensions were in 2010.
+
+    We're still early. Here's why it matters:
+
+    1. AI assistants are the new browser
+    2. MCP servers = new apps/extensions
+    3. First movers will define categories
+    4. Distribution via marketplaces (Smithery, MCP.Directory)
+
+    I'm building in the Sales category 🏗️
+
+    #MCP #AI"
+    thread: []
+    tags:
+      - "#MCP"
+      - "#AI"
+      - "#Claude"
+      - "#Anthropic"
+    interval_days: 10
+
+  - id: developer_tip
+    text: "Tip for MCP server builders:
+
+    Smithery's quality score matters A LOT. Here's how I got to 96/100:
+
+    ✓ title field on every tool annotation
+    ✓ Comprehensive README with badges
+    ✓ Proper package.json (description, keywords, homepage)
+    ✓ LICENSE and SECURITY.md files
+    ✓ Detailed parameter descriptions
+
+    Score directly affects discoverability.
+
+    #MCP #SmitheryAI"
+    thread: []
+    tags:
+      - "#MCP"
+      - "#SmitheryAI"
+      - "#OpenSource"
+    interval_days: 7
+
+  - id: user_story_style
+    text: "\"I used to spend 2 hours researching companies before sales calls. Now I ask Claude and get everything in 30 seconds.\"
+
+    That's the power of MCP tools.
+
+    My Sales Intelligence server gives Claude:
+    - Real-time company data
+    - Lead qualification
+    - Personalized outreach
+
+    Try it: https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+    #MCP #Productivity"
+    thread: []
+    tags:
+      - "#MCP"
+      - "#Productivity"
+      - "#Sales"
+      - "#AI"
+    interval_days: 7
+
+  - id: engagement_question
+    text: "Quick question for MCP users:
+
+    What category of tools do you wish existed as MCP servers?
+
+    Currently building in Sales/CRM. Thinking about expanding to:
+    - Marketing automation
+    - Customer support
+    - Project management
+    - Analytics
+
+    What would you pay for?
+
+    #MCP #AI #BuildInPublic"
+    thread: []
+    tags:
+      - "#MCP"
+      - "#AI"
+      - "#BuildInPublic"
+    interval_days: 14
+
+  - id: metric_update
+    text: "Sales Intelligence MCP - Week [X] Update:
+
+    📊 Smithery Quality Score: 96/100
+    📁 Directory submissions: 5 (MCP.Directory, awesome-mcp-servers, mcp.so, Glama.ai, Smithery)
+    🔧 Tools: 12
+    💰 Pricing: Free / $29 / $49 per month
+
+    Next goals:
+    → First 10 paying users
+    → Product Hunt launch
+    → Demo video
+
+    #BuildInPublic #MCP #SaaS"
+    thread: []
+    tags:
+      - "#BuildInPublic"
+      - "#MCP"
+      - "#SaaS"
+    interval_days: 7

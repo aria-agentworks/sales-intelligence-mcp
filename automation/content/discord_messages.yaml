@@ -1,0 +1,59 @@
+# Discord Message Templates
+
+messages:
+  - id: mcp_servers_intro
+    target_channels:
+      - "MCP community servers"
+      - "AI/LLM Discord servers"
+      - "Developer community servers"
+    title: "🚀 Sales Intelligence MCP Server - 12 Tools for AI Assistants"
+    body: |
+      Hey everyone! I just launched a Sales Intelligence MCP server on Smithery.ai and wanted to share it with the community.
+
+      **What it provides:**
+      12 tools that give Claude, GPT, Cursor, and Windsurf real sales capabilities:
+      - Company Research & Enrichment
+      - AI Lead Scoring
+      - Outreach Email Generation
+      - CRM Sync
+      - Competitor Analysis
+      - News Monitoring
+      - Email Finder
+      - Domain Lookup
+      - Sales Pipeline Management
+      - Meeting Scheduling
+      - Contact Management
+      - Sales Forecasting
+
+      **Pricing:** Free tier (50 ops/mo), Starter ($29/mo), Pro ($49/mo)
+
+      **Install:** https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+      **GitHub:** https://github.com/aria-agentworks/sales-intelligence-mcp
+
+      **Landing:** https://mcp.ariaagent.agency
+
+      Happy to answer any questions about the implementation or MCP development!
+    interval_days: 30
+
+  - id: feature_update
+    target_channels:
+      - "MCP community servers"
+    title: "✨ New: Sales Intelligence MCP - Feature Spotlight"
+    body: |
+      Quick feature spotlight on my Sales Intelligence MCP server!
+
+      **Most popular tools this week:**
+      1. `enrich_company` - Full company profiles from any company name
+      2. `score_lead` - AI-powered lead qualification (0-100 score)
+      3. `generate_outreach` - Personalized emails using company data
+
+      **How to use in Claude:**
+      Just say: "Research Salesforce and score them as a lead for my product"
+      Claude will automatically call the right tools and chain the results!
+
+      **Free tier:** 50 operations/month
+      **Install:** https://smithery.ai/server/@aria-agentworks/sales-intelligence-mcp
+
+      #MCP #Sales #AI
+    interval_days: 14
