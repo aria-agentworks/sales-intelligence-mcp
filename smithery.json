@@ -1,0 +1,807 @@
+{
+  "name": "sales-intelligence-mcp",
+  "displayName": "Sales Intelligence",
+  "description": "All-in-one sales intelligence server for AI agents. Research companies by domain, find decision-maker contacts, score leads 0-100, generate personalized outreach from 5 proven templates, and sync with HubSpot CRM. Works with Claude, GPT, Cursor, Windsurf, and any MCP client.",
+  "version": "2.0.0",
+  "homepage": "https://mcp.ariaagent.agency",
+  "transport": {
+    "type": "sse",
+    "url": "https://mcp.ariaagent.agency/mcp"
+  },
+  "tools": [
+    {
+      "name": "company_lookup",
+      "description": "Look up detailed company information by domain. Returns company name, description, industry, employee count, revenue estimates, tech stack, social profiles, and logo using Clearbit data enrichment.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Company domain name to look up (e.g., 'stripe.com', 'hubspot.com')"
+          },
+          "crm_api_key": {
+            "type": "string",
+            "description": "HubSpot Private App Access Token for CRM-synced enriched data (Pro feature, optional)"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key for usage tracking and plan authentication"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "find_contacts",
+      "description": "Find potential decision-maker contacts at a company. Generates likely email addresses using common patterns (first.last@domain, flast@domain) and suggests titles based on company size and industry.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company_name": {
+            "type": "string",
+            "description": "Name of the target company (e.g., 'Stripe', 'HubSpot')"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Company domain for email pattern generation (e.g., 'stripe.com')"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A job role title to search for, such as 'CEO', 'CTO', 'VP Sales', or 'Head of Marketing'"
+            },
+            "description": "List of target roles to find contacts for. Defaults to C-suite and VP-level executives."
+          },
+          "employee_count": {
+            "type": "number",
+            "description": "Approximate number of employees at the company, used to scale contact suggestions proportionally"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key for usage tracking and plan authentication"
+          }
+        },
+        "required": [
+          "company_name",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "generate_outreach",
+      "description": "Generate personalized outreach emails from 5 templates: cold email, follow-up, LinkedIn connection request, partnership proposal, or demo request. Returns ready-to-send emails with personalization placeholders filled in.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_type": {
+            "type": "string",
+            "enum": [
+              "cold_email",
+              "follow_up",
+              "linkedin_connect",
+              "partnership",
+              "demo_request"
+            ],
+            "description": "Type of outreach template to use: cold_email for first contact, follow_up for previous conversations, linkedin_connect for LinkedIn requests, partnership for collaboration proposals, demo_request for product demos"
+          },
+          "company_name": {
+            "type": "string",
+            "description": "Target company name for personalization in the email body"
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Recipient's full name to address in the greeting (e.g., 'Jane Smith')"
+          },
+          "contact_role": {
+            "type": "string",
+            "description": "Recipient's job title used for role-specific messaging and personalization"
+          },
+          "industry": {
+            "type": "string",
+            "description": "Industry vertical of the target company for context-aware messaging"
+          },
+          "observation": {
+            "type": "string",
+            "description": "Custom observation about the company to make outreach more relevant (e.g., 'just raised Series B', 'launched new product line')"
+          },
+          "value_prop": {
+            "type": "string",
+            "description": "Your unique value proposition to include in the email body"
+          },
+          "sender_name": {
+            "type": "string",
+            "description": "Your name to use in the email signature block"
+          },
+          "previous_subject": {
+            "type": "string",
+            "description": "Subject line of the previous email, used only with the follow_up template"
+          },
+          "partnership_value": {
+            "type": "string",
+            "description": "Partnership value proposition, used only with the partnership template"
+          },
+          "product": {
+            "type": "string",
+            "description": "Product name to feature in the demo request, used only with the demo_request template"
+          },
+          "benefit": {
+            "type": "string",
+            "description": "Specific benefit the prospect company would gain from your product or service"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key for usage tracking"
+          }
+        },
+        "required": [
+          "template_type",
+          "company_name",
+          "contact_name"
+        ]
+      }
+    },
+    {
+      "name": "score_lead",
+      "description": "Score a sales lead 0-100 with detailed breakdown by industry fit, company size, funding signals, tech alignment, and engagement. Classifies leads as HOT/WARM/LUKEWARM/COLD with recommended actions.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company_name": {
+            "type": "string",
+            "description": "Name of the company to score"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Company domain for verification and cross-referencing"
+          },
+          "industry_match": {
+            "type": "string",
+            "enum": [
+              "strong",
+              "moderate",
+              "weak"
+            ],
+            "description": "How well the company's industry matches your Ideal Customer Profile (ICP): strong for perfect fit, moderate for adjacent, weak for tangential"
+          },
+          "employee_count": {
+            "type": "number",
+            "description": "Approximate number of employees, affects company size scoring category"
+          },
+          "has_funding": {
+            "type": "boolean",
+            "description": "Whether the company has raised venture capital funding, adds funding signal bonus to score"
+          },
+          "tech_stack_keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A technology name found in the company's stack, such as 'React', 'AWS', 'Salesforce', or 'PostgreSQL'"
+            },
+            "description": "List of technologies found in the company's tech stack. Each match with your target stack adds 5 points to the score."
+          },
+          "competitor_usage": {
+            "type": "boolean",
+            "description": "Whether the company currently uses a competitor's product, adds 10 bonus points to the score"
+          },
+          "recent_news": {
+            "type": "string",
+            "description": "Recent news or event about the company (e.g., 'launched new product line'), adds 5 bonus points"
+          },
+          "website_activity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ],
+            "description": "Prospect's website visit frequency indicating buying intent: high means actively researching your solution"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key for usage tracking"
+          }
+        },
+        "required": [
+          "company_name",
+          "domain",
+          "industry_match"
+        ]
+      }
+    },
+    {
+      "name": "hubspot_search",
+      "description": "Search for contacts, companies, or deals in HubSpot CRM. Requires a HubSpot Private App Access Token with appropriate scopes. Pro feature.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "enum": [
+              "contacts",
+              "companies",
+              "deals"
+            ],
+            "description": "HubSpot CRM object type to search: contacts for people, companies for organizations, deals for pipeline opportunities"
+          },
+          "query": {
+            "type": "string",
+            "description": "Search query string: use email for contacts, domain for companies, or deal name for deals"
+          },
+          "hubspot_api_key": {
+            "type": "string",
+            "description": "HubSpot Private App Access Token with crm.objects.contacts.read, crm.objects.companies.read, or crm.objects.deals.read scopes"
+          },
+          "properties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A HubSpot property name to retrieve, such as 'firstname', 'lastname', 'email', or 'dealstage'"
+            },
+            "description": "Specific HubSpot property names to return in results. Defaults to commonly used properties for each object type."
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key (Pro feature required)"
+          }
+        },
+        "required": [
+          "object_type",
+          "query",
+          "hubspot_api_key"
+        ]
+      }
+    },
+    {
+      "name": "hubspot_create",
+      "description": "Create a new contact, company, or deal record in HubSpot CRM. Requires a HubSpot Private App Access Token with write scopes. Pro feature.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "object_type": {
+            "type": "string",
+            "enum": [
+              "contacts",
+              "companies",
+              "deals"
+            ],
+            "description": "HubSpot CRM object type to create: contacts, companies, or deals"
+          },
+          "properties": {
+            "type": "object",
+            "description": "HubSpot property key-value pairs to set on the new record. For contacts use 'firstname', 'lastname', 'email'; for companies use 'name', 'domain'; for deals use 'dealname', 'amount', 'pipeline'."
+          },
+          "hubspot_api_key": {
+            "type": "string",
+            "description": "HubSpot Private App Access Token with crm.objects.contacts.write, crm.objects.companies.write, or crm.objects.deals.write scopes"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key (Pro feature required)"
+          }
+        },
+        "required": [
+          "object_type",
+          "properties",
+          "hubspot_api_key"
+        ]
+      }
+    },
+    {
+      "name": "pipeline_report",
+      "description": "Generate a pipeline report from HubSpot CRM data showing deals by stage, total value, win rate, and aging analysis. Requires HubSpot API key. Pro feature.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hubspot_api_key": {
+            "type": "string",
+            "description": "HubSpot Private App Access Token with crm.objects.deals.read scope for accessing pipeline data"
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "Specific HubSpot pipeline ID to filter the report on. If omitted, uses the default sales pipeline."
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key (Pro feature required)"
+          }
+        },
+        "required": [
+          "hubspot_api_key"
+        ]
+      }
+    },
+    {
+      "name": "get_usage",
+      "description": "Check your current usage statistics, plan details, and remaining operations for the billing period.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key to look up usage data, plan type, and remaining operations"
+          }
+        },
+        "required": [
+          "api_key"
+        ]
+      }
+    },
+    {
+      "name": "list_templates",
+      "description": "List all available outreach email templates with descriptions, required fields, and guidance on when to use each one.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key for usage tracking and personalized plan details"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "get_upgrade_options",
+      "description": "View available upgrade plans, pricing, and payment links. Compare Free, Starter, and Pro tiers to find the right plan for your needs.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key to check current plan and receive personalized upgrade recommendations"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "advanced_lead_score",
+      "description": "Advanced lead scoring with market signals, competitive intelligence, buying intent analysis, and recommended outreach strategy. Provides a comprehensive scorecard with buying intent indicators. Starter plan or higher required.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company_name": {
+            "type": "string",
+            "description": "Name of the company to perform advanced scoring on"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Company domain for verification, enrichment, and market intelligence lookup"
+          },
+          "industry_match": {
+            "type": "string",
+            "enum": [
+              "strong",
+              "moderate",
+              "weak"
+            ],
+            "description": "How well the company's industry matches your Ideal Customer Profile (ICP)"
+          },
+          "employee_count": {
+            "type": "number",
+            "description": "Approximate number of employees at the company"
+          },
+          "has_funding": {
+            "type": "boolean",
+            "description": "Whether the company has raised venture capital funding"
+          },
+          "tech_stack_keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A technology name found in the company's stack"
+            },
+            "description": "List of technologies detected in the company's tech stack for compatibility scoring"
+          },
+          "competitor_usage": {
+            "type": "boolean",
+            "description": "Whether the company currently uses a known competitor product"
+          },
+          "recent_news": {
+            "type": "string",
+            "description": "Recent news headline or event about the company for timing and context scoring"
+          },
+          "website_activity": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "none"
+            ],
+            "description": "Frequency of the prospect's website visits indicating buying intent level"
+          },
+          "buying_signals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "An observed buying signal such as 'pricing_page_visit', 'demo_request', 'job_posting_sales', or 'content_download'"
+            },
+            "description": "List of observed buying intent signals for advanced predictive scoring"
+          },
+          "deal_size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large",
+              "enterprise"
+            ],
+            "description": "Expected deal size category for pipeline forecasting and priority ranking"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key (Starter plan or higher required)"
+          }
+        },
+        "required": [
+          "company_name",
+          "domain",
+          "industry_match"
+        ]
+      }
+    },
+    {
+      "name": "outreach_ab_test",
+      "description": "Generate A/B test variants of outreach emails for the same prospect using different psychological angles (value_prop, pain_point, social_proof, fomo, curiosity). Includes subject line variations and testing recommendations. Pro feature.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_type": {
+            "type": "string",
+            "enum": [
+              "cold_email",
+              "follow_up",
+              "linkedin_connect",
+              "partnership",
+              "demo_request"
+            ],
+            "description": "Base outreach template type to generate A/B variants from"
+          },
+          "company_name": {
+            "type": "string",
+            "description": "Target company name for personalization in both variants"
+          },
+          "contact_name": {
+            "type": "string",
+            "description": "Prospect's full name for the greeting in both email variants"
+          },
+          "contact_role": {
+            "type": "string",
+            "description": "Prospect's job title for role-specific messaging in both variants"
+          },
+          "industry": {
+            "type": "string",
+            "description": "Industry vertical of the target company for context-aware messaging"
+          },
+          "angle_a": {
+            "type": "string",
+            "enum": [
+              "value_prop",
+              "pain_point",
+              "social_proof",
+              "fomo",
+              "curiosity"
+            ],
+            "description": "Psychological angle for Variant A: value_prop focuses on ROI, pain_point on solving a problem, social_proof on customer success, fomo on urgency, curiosity on intrigue"
+          },
+          "angle_b": {
+            "type": "string",
+            "enum": [
+              "value_prop",
+              "pain_point",
+              "social_proof",
+              "fomo",
+              "curiosity"
+            ],
+            "description": "Psychological angle for Variant B, must differ from angle_a for effective testing"
+          },
+          "observation": {
+            "type": "string",
+            "description": "Custom observation about the company for more relevant messaging (e.g., 'just raised Series B')"
+          },
+          "value_prop": {
+            "type": "string",
+            "description": "Your unique value proposition to weave into the email content"
+          },
+          "sender_name": {
+            "type": "string",
+            "description": "Your name for the email signature block in both variants"
+          },
+          "api_key": {
+            "type": "string",
+            "description": "Your Sales Intelligence MCP API key (Pro feature required)"
+          }
+        },
+        "required": [
+          "template_type",
+          "company_name",
+          "contact_name",
+          "angle_a",
+          "angle_b"
+        ]
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "name": "sales-research",
+      "description": "Research a company and generate a comprehensive sales intelligence brief including company overview, key contacts, lead score, and outreach strategy.",
+      "arguments": [
+        {
+          "name": "company_domain",
+          "description": "The company domain to research (e.g., 'stripe.com')",
+          "required": true
+        },
+        {
+          "name": "target_roles",
+          "description": "Roles to target for contact discovery (e.g., ['CEO', 'VP Sales'])",
+          "required": false
+        },
+        {
+          "name": "industry_icp",
+          "description": "How well the industry matches your ICP (strong/moderate/weak)",
+          "required": false
+        },
+        {
+          "name": "outreach_type",
+          "description": "Type of outreach to prepare (cold_email/linkedin_connect/partnership/demo_request)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "lead-qualification",
+      "description": "Score and qualify a sales lead with detailed analysis, providing a recommendation on whether to pursue the lead and suggested next steps.",
+      "arguments": [
+        {
+          "name": "company_name",
+          "description": "Name of the company to qualify",
+          "required": true
+        },
+        {
+          "name": "company_domain",
+          "description": "Company domain",
+          "required": true
+        },
+        {
+          "name": "industry_match",
+          "description": "Industry fit with your ICP (strong/moderate/weak)",
+          "required": true
+        },
+        {
+          "name": "employee_count",
+          "description": "Approximate employee count",
+          "required": false
+        },
+        {
+          "name": "has_funding",
+          "description": "Whether the company has raised funding",
+          "required": false
+        },
+        {
+          "name": "tech_stack",
+          "description": "Technologies in their stack",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "outreach-campaign",
+      "description": "Create a multi-touch outreach campaign with a sequence of personalized messages across email and LinkedIn for a target prospect.",
+      "arguments": [
+        {
+          "name": "company_name",
+          "description": "Target company name",
+          "required": true
+        },
+        {
+          "name": "contact_name",
+          "description": "Prospect's full name",
+          "required": true
+        },
+        {
+          "name": "contact_role",
+          "description": "Prospect's job title",
+          "required": true
+        },
+        {
+          "name": "company_domain",
+          "description": "Company domain",
+          "required": true
+        },
+        {
+          "name": "industry",
+          "description": "Industry vertical",
+          "required": false
+        },
+        {
+          "name": "value_prop",
+          "description": "Your unique value proposition",
+          "required": true
+        },
+        {
+          "name": "sender_name",
+          "description": "Your name for signatures",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "uri": "docs://sales-intelligence/overview",
+      "name": "documentation",
+      "description": "Complete documentation for the Sales Intelligence MCP server including all tools, parameters, pricing plans, and usage examples.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "docs://sales-intelligence/templates",
+      "name": "templates",
+      "description": "All available outreach email templates with descriptions, required fields, and usage guidance.",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "docs://sales-intelligence/pricing",
+      "name": "pricing",
+      "description": "Current pricing plans, operation limits, and feature comparisons for the Sales Intelligence MCP server.",
+      "mimeType": "application/json"
+    }
+  ],
+  "configSchema": {
+    "type": "object",
+    "title": "Sales Intelligence Configuration",
+    "description": "Configure your Sales Intelligence MCP server connection. All fields are optional \u2014 the server works without any configuration using the free tier.",
+    "properties": {
+      "api_key": {
+        "type": "string",
+        "title": "API Key",
+        "description": "Your Sales Intelligence MCP API key for usage tracking and premium features. Get your key at https://mcp.ariaagent.agency",
+        "default": ""
+      },
+      "hubspot_api_key": {
+        "type": "string",
+        "title": "HubSpot API Key",
+        "description": "HubSpot Private App Access Token for CRM integration features. Create one at HubSpot Settings > Integrations > Private Apps with crm.objects.* scopes.",
+        "default": ""
+      },
+      "default_industry_icp": {
+        "type": "string",
+        "title": "Default Industry ICP",
+        "description": "Set your default Ideal Customer Profile industry match level (strong, moderate, or weak) to pre-fill in lead scoring tools.",
+        "enum": [
+          "strong",
+          "moderate",
+          "weak"
+        ],
+        "default": "moderate"
+      },
+      "sender_name": {
+        "type": "string",
+        "title": "Default Sender Name",
+        "description": "Your default name for email signature blocks in outreach generation.",
+        "default": ""
+      },
+      "value_proposition": {
+        "type": "string",
+        "title": "Default Value Proposition",
+        "description": "Your default value proposition to include in generated outreach emails.",
+        "default": ""
+      }
+    }
+  },
+  "pricing": {
+    "free": {
+      "price": 0,
+      "operations": 50,
+      "period": "month"
+    },
+    "starter": {
+      "price": 29,
+      "operations": 500,
+      "period": "month",
+      "currency": "USD"
+    },
+    "pro": {
+      "price": 49,
+      "operations": "unlimited",
+      "period": "month",
+      "currency": "USD",
+      "features": [
+        "CRM sync",
+        "Bulk operations",
+        "API access",
+        "Priority support"
+      ]
+    }
+  },
+  "author": "AriaAgent",
+  "license": "MIT",
+  "tags": [
+    "sales",
+    "crm",
+    "hubspot",
+    "lead-generation",
+    "outreach",
+    "b2b",
+    "prospecting",
+    "company-enrichment"
+  ],
+  "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMwRjE3MkEiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjI4IiByPSIxNCIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0yNiAyOGgxMk0zMiAyMnYxMiIgc3Ryb2tlPSIjM0I4MkY2IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTIwIDQyYzAtNi42MjcgNS4zNzMtMTIgMTItMTJzMTIgNS4zNzMgMTIgMTIiIHN0cm9rZT0iIzNCODJGNiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiLz4KICA8Y2lyY2xlIGN4PSI0NCIgY3k9IjIwIiByPSIzIiBmaWxsPSIjMjJDNTVFIi8+Cjwvc3ZnPg=="
+}

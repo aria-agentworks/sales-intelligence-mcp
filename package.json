@@ -1,0 +1,33 @@
+{
+  "name": "sales-intelligence-mcp",
+  "version": "1.0.0",
+  "description": "Sales Intelligence MCP Server - CRM integration, lead research, and outreach for Claude, Grok, Gemini, GPT",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "start:stdio": "node server.js --transport stdio",
+    "start:http": "node server.js --transport http"
+  },
+  "keywords": [
+    "mcp",
+    "sales",
+    "crm",
+    "hubspot",
+    "lead-generation",
+    "intelligence"
+  ],
+  "author": "AriaAgent",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "node-fetch": "^3.3.2",
+    "uuid": "^11.0.0"
+  },
+  "module": "server.js",
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  }
+}

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Intelligence MCP — AI-Powered Sales Tools for Claude, GPT, Gemini</title>
+<meta name="description" content="12 MCP tools for company research, lead scoring, CRM sync, and outreach automation. Free tier available. Works with Claude, ChatGPT, Gemini, Cursor, Windsurf.">
+<meta property="og:title" content="Sales Intelligence MCP — AI Sales Tools for Any AI">
+<meta property="og:description" content="Company lookup, lead scoring, HubSpot/Salesforce sync, outreach automation — 12 tools, one API key. Free to start.">
+<meta property="og:url" content="https://mcp.ariaagent.agency">
+<meta property="og:type" content="product">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mcp.ariaagent.agency">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+  .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+  .glow { box-shadow: 0 0 40px rgba(99,102,241,0.15), 0 0 80px rgba(99,102,241,0.05); }
+  .glow-green { box-shadow: 0 0 30px rgba(34,197,94,0.2); }
+  .pricing-popular { border: 2px solid #6366f1; position: relative; }
+  .pricing-popular::before { content: 'MOST POPULAR'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #6366f1; color: white; padding: 2px 16px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+  .tool-card:hover { transform: translateY(-2px); border-color: rgba(99,102,241,0.5); }
+  .tool-card { transition: all 0.2s ease; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .float-anim { animation: float 6s ease-in-out infinite; }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .toast { transform: translateX(120%); transition: transform 0.4s ease; }
+  .toast.show { transform: translateX(0); }
+</style>
+</head>
+<body class="gradient-bg text-gray-100 min-h-screen">
+
+<!-- Toast notification -->
+<div id="toast" class="toast fixed top-6 right-6 z-50 glass rounded-xl px-6 py-4 max-w-sm">
+  <p id="toast-msg" class="text-sm font-medium"></p>
+</div>
+
+<!-- Nav -->
+<nav class="border-b border-white/10 sticky top-0 z-40 backdrop-blur-xl bg-[#0f172a]/80">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center text-white font-bold text-sm">SI</div>
+      <span class="font-bold text-lg">Sales Intelligence MCP</span>
+    </div>
+    <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+      <a href="#tools" class="hover:text-white transition">Tools</a>
+      <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+      <a href="/api/pricing" class="hover:text-white transition">API Docs</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#pricing" class="hidden sm:block px-4 py-2 text-sm font-medium rounded-lg bg-indigo-500 hover:bg-indigo-600 transition">Get API Key</a>
+      <a href="https://smithery.ai/server/aria-agentworks/sales-intelligencee" target="_blank" class="text-sm text-gray-400 hover:text-white transition flex items-center gap-1">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        Smithery
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="max-w-6xl mx-auto px-4 pt-20 pb-16 md:pt-28 md:pb-24 text-center">
+  <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-sm text-indigo-300 mb-6">
+    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+    Live on Smithery.ai — 96 Quality Score
+  </div>
+  <h1 class="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-tight mb-6">
+    AI-Powered Sales<br>
+    <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Intelligence Tools</span>
+  </h1>
+  <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+    12 MCP tools for company research, lead scoring, CRM sync, and outreach automation.
+    Works with <strong class="text-gray-200">Claude, ChatGPT, Gemini, Cursor, Windsurf</strong> — any MCP-compatible client.
+  </p>
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+    <button onclick="showFreeSignup()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-indigo-500 hover:bg-indigo-600 font-semibold text-lg transition glow flex items-center justify-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Get Free API Key
+    </button>
+    <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl glass hover:bg-white/10 font-semibold text-lg transition flex items-center justify-center gap-2">
+      View Plans
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </a>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto">
+    <div class="glass rounded-xl p-4">
+      <div class="text-2xl font-bold text-indigo-400">12</div>
+      <div class="text-xs text-gray-500 mt-1">Tools</div>
+    </div>
+    <div class="glass rounded-xl p-4">
+      <div class="text-2xl font-bold text-green-400">Free</div>
+      <div class="text-xs text-gray-500 mt-1">To Start</div>
+    </div>
+    <div class="glass rounded-xl p-4">
+      <div class="text-2xl font-bold text-purple-400">5+</div>
+      <div class="text-xs text-gray-500 mt-1">AI Clients</div>
+    </div>
+  </div>
+</section>
+
+<!-- Free Signup Modal -->
+<div id="signup-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+  <div class="glass rounded-2xl p-8 max-w-md w-full relative">
+    <button onclick="hideSignup()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-xl">&times;</button>
+    <h3 class="text-2xl font-bold mb-2">Get Your Free API Key</h3>
+    <p class="text-gray-400 text-sm mb-6">50 operations/month. No credit card required. Instant activation.</p>
+    <form onsubmit="handleFreeSignup(event)">
+      <input id="signup-name" type="text" placeholder="Your name" required class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-indigo-500 focus:outline-none mb-3 text-white placeholder:text-gray-500">
+      <input id="signup-email" type="email" placeholder="you@company.com" required class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-indigo-500 focus:outline-none mb-4 text-white placeholder:text-gray-500">
+      <button type="submit" id="signup-btn" class="w-full py-3 rounded-lg bg-indigo-500 hover:bg-indigo-600 font-semibold transition">Generate API Key</button>
+    </form>
+    <div id="signup-result" class="hidden mt-4"></div>
+  </div>
+</div>
+
+<!-- Tools -->
+<section id="tools" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">12 Tools. One API Key.</h2>
+  <p class="text-gray-400 text-center mb-12 max-w-xl mx-auto">Everything you need for AI-driven sales intelligence, from prospecting to closing.</p>
+  
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+        company_lookup
+      </div>
+      <p class="text-sm text-gray-400">Look up any company by domain — revenue, tech stack, headcount, social profiles, industry.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        find_contacts
+      </div>
+      <p class="text-sm text-gray-400">Find decision-makers at any company — predicted emails, titles, roles based on company profile.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        generate_outreach
+      </div>
+      <p class="text-sm text-gray-400">Generate personalized emails — cold, follow-up, LinkedIn, partnership, demo request templates.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        score_lead
+      </div>
+      <p class="text-sm text-gray-400">Score leads 0-100 with industry fit, funding, tech alignment, engagement breakdown. HOT/WARM/COLD.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+        advanced_lead_score
+      </div>
+      <p class="text-sm text-gray-400">Deep scoring with market signals, buying intent, competitive intel, deal size, and outreach strategy.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400">Starter+</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        outreach_ab_test
+      </div>
+      <p class="text-sm text-gray-400">A/B test outreach variants — value prop, pain point, social proof, FOMO, curiosity angles.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400">Pro</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-orange-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        hubspot_search
+      </div>
+      <p class="text-sm text-gray-400">Search contacts, companies, deals in HubSpot CRM directly from your AI assistant.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400">Pro</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-orange-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+        hubspot_create
+      </div>
+      <p class="text-sm text-gray-400">Create CRM records — contacts, companies, deals — without leaving your AI workflow.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400">Pro</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-orange-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        pipeline_report
+      </div>
+      <p class="text-sm text-gray-400">Pipeline analysis — deals by stage, win rates, aging, value distribution from HubSpot.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400">Pro</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        list_templates
+      </div>
+      <p class="text-sm text-gray-400">Browse all 5 outreach templates with field descriptions and usage guidance.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        get_usage
+      </div>
+      <p class="text-sm text-gray-400">Check your usage stats, current plan, and remaining operations for the billing period.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+    <div class="tool-card glass rounded-xl p-5 cursor-default">
+      <div class="text-indigo-400 font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        get_upgrade_options
+      </div>
+      <p class="text-sm text-gray-400">View pricing plans, compare features, and get upgrade payment links.</p>
+      <span class="inline-block mt-3 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400">Free</span>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="max-w-6xl mx-auto px-4 py-16">
+  <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Get Running in 60 Seconds</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-indigo-400">1</div>
+      <h3 class="font-semibold text-lg mb-2">Get Your API Key</h3>
+      <p class="text-sm text-gray-400">Sign up free — get an instant API key. No credit card, no signup forms.</p>
+    </div>
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-indigo-400">2</div>
+      <h3 class="font-semibold text-lg mb-2">Add to Your AI Client</h3>
+      <p class="text-sm text-gray-400">Paste the config into Claude Desktop, Cursor, Windsurf, or any MCP client.</p>
+    </div>
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-indigo-400">3</div>
+      <h3 class="font-semibold text-lg mb-2">Start Selling Smarter</h3>
+      <p class="text-sm text-gray-400">Ask your AI to research companies, score leads, write outreach, sync to CRM.</p>
+    </div>
+  </div>
+  
+  <div class="mt-10 glass rounded-xl p-6 max-w-2xl mx-auto">
+    <p class="text-xs text-gray-500 mb-3 font-mono">claude_desktop_config.json</p>
+    <pre class="text-sm text-green-400 font-mono leading-relaxed overflow-x-auto">{
+  "mcpServers": {
+    "sales-intelligence": {
+      "url": "https://mcp.ariaagent.agency/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}</pre>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="max-w-5xl mx-auto px-4 py-16">
+  <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Simple Pricing</h2>
+  <p class="text-gray-400 text-center mb-12 max-w-xl mx-auto">Start free. Upgrade when you need more power. Cancel anytime.</p>
+  
+  <div class="grid md:grid-cols-3 gap-6">
+    <!-- Free -->
+    <div class="glass rounded-2xl p-6">
+      <div class="text-sm font-semibold text-gray-400 mb-1">Free</div>
+      <div class="text-4xl font-black mb-1">$0</div>
+      <div class="text-sm text-gray-500 mb-6">50 operations/month</div>
+      <button onclick="showFreeSignup()" class="w-full py-3 rounded-lg glass hover:bg-white/10 font-semibold transition mb-6">Get Started</button>
+      <ul class="space-y-3 text-sm text-gray-400">
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Company lookup & enrichment</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Contact finder</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Lead scoring (basic)</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>5 outreach templates</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Usage tracking</li>
+      </ul>
+    </div>
+    
+    <!-- Starter -->
+    <div class="pricing-popular glass rounded-2xl p-6 glow">
+      <div class="text-sm font-semibold text-indigo-400 mb-1">Starter</div>
+      <div class="text-4xl font-black mb-1">$29<span class="text-lg font-normal text-gray-500">/mo</span></div>
+      <div class="text-sm text-gray-500 mb-6">500 operations/month</div>
+      <button onclick="handleUpgrade('starter')" class="w-full py-3 rounded-lg bg-indigo-500 hover:bg-indigo-600 font-semibold transition mb-6">Upgrade Now</button>
+      <ul class="space-y-3 text-sm text-gray-400">
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Everything in Free</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><strong class="text-gray-200">Advanced AI lead scoring</strong></li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><strong class="text-gray-200">A/B test campaigns</strong></li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Email notifications</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Priority support</li>
+      </ul>
+    </div>
+    
+    <!-- Pro -->
+    <div class="glass rounded-2xl p-6">
+      <div class="text-sm font-semibold text-purple-400 mb-1">Pro</div>
+      <div class="text-4xl font-black mb-1">$49<span class="text-lg font-normal text-gray-500">/mo</span></div>
+      <div class="text-sm text-gray-500 mb-6">Unlimited operations</div>
+      <button onclick="handleUpgrade('pro')" class="w-full py-3 rounded-lg bg-purple-500 hover:bg-purple-600 font-semibold transition mb-6">Upgrade Now</button>
+      <ul class="space-y-3 text-sm text-gray-400">
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Everything in Starter</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-purple-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><strong class="text-gray-200">HubSpot CRM integration</strong></li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-purple-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg><strong class="text-gray-200">Pipeline reports</strong></li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Unlimited operations</li>
+        <li class="flex items-start gap-2"><svg class="w-4 h-4 text-green-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Dedicated support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Upgrade Modal -->
+<div id="upgrade-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+  <div class="glass rounded-2xl p-8 max-w-md w-full relative">
+    <button onclick="hideUpgrade()" class="absolute top-4 right-4 text-gray-500 hover:text-white text-xl">&times;</button>
+    <h3 class="text-2xl font-bold mb-2">Upgrade to <span id="upgrade-plan-name"></span></h3>
+    <p class="text-gray-400 text-sm mb-6">Enter your email to receive a payment link. Your API key will be upgraded automatically after payment.</p>
+    <form onsubmit="handleUpgradeSubmit(event)">
+      <input id="upgrade-email" type="email" placeholder="you@company.com" required class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-indigo-500 focus:outline-none mb-3 text-white placeholder:text-gray-500">
+      <input id="upgrade-plan-input" type="hidden" value="">
+      <button type="submit" id="upgrade-btn" class="w-full py-3 rounded-lg bg-indigo-500 hover:bg-indigo-600 font-semibold transition">Get Payment Link</button>
+    </form>
+    <div id="upgrade-result" class="hidden mt-4"></div>
+  </div>
+</div>
+
+<!-- Compatible Clients -->
+<section class="max-w-4xl mx-auto px-4 py-16 text-center">
+  <h2 class="text-2xl font-bold mb-8 text-gray-400">Works With Your Favorite AI</h2>
+  <div class="flex flex-wrap justify-center gap-6">
+    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center text-orange-400 font-bold">C</div>
+      <div class="text-left"><div class="text-sm font-semibold">Claude</div><div class="text-xs text-gray-500">Desktop + Web</div></div>
+    </div>
+    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400 font-bold">G</div>
+      <div class="text-left"><div class="text-sm font-semibold">ChatGPT</div><div class="text-xs text-gray-500">GPT-4+ MCP</div></div>
+    </div>
+    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">G</div>
+      <div class="text-left"><div class="text-sm font-semibold">Gemini</div><div class="text-xs text-gray-500">Google AI</div></div>
+    </div>
+    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">Cu</div>
+      <div class="text-left"><div class="text-sm font-semibold">Cursor</div><div class="text-xs text-gray-500">IDE MCP</div></div>
+    </div>
+    <div class="glass rounded-xl px-6 py-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-teal-500/20 flex items-center justify-center text-teal-400 font-bold">W</div>
+      <div class="text-left"><div class="text-sm font-semibold">Windsurf</div><div class="text-xs text-gray-500">Codeium MCP</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 py-8 text-center text-sm text-gray-500">
+  <div class="max-w-6xl mx-auto px-4">
+    <p>Built by <a href="https://ariaagent.agency" class="text-gray-400 hover:text-white transition">AriaAgent</a> — Sales Intelligence MCP Server</p>
+    <p class="mt-1">Listed on <a href="https://smithery.ai/server/aria-agentworks/sales-intelligencee" target="_blank" class="text-indigo-400 hover:text-indigo-300 transition">Smithery.ai</a> with a 96 quality score</p>
+  </div>
+</footer>
+
+<script>
+function showToast(msg, duration = 4000) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function showFreeSignup() {
+  document.getElementById('signup-modal').classList.remove('hidden');
+  document.getElementById('signup-result').classList.add('hidden');
+  document.getElementById('signup-btn').disabled = false;
+  document.getElementById('signup-btn').textContent = 'Generate API Key';
+}
+
+function hideSignup() {
+  document.getElementById('signup-modal').classList.add('hidden');
+}
+
+async function handleFreeSignup(e) {
+  e.preventDefault();
+  const name = document.getElementById('signup-name').value;
+  const email = document.getElementById('signup-email').value;
+  const btn = document.getElementById('signup-btn');
+  const result = document.getElementById('signup-result');
+  
+  btn.disabled = true;
+  btn.textContent = 'Generating...';
+  
+  try {
+    const res = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email })
+    });
+    const data = await res.json();
+    
+    if (data.api_key) {
+      result.innerHTML = '<div class="bg-green-500/10 border border-green-500/20 rounded-lg p-4"><p class="text-green-400 font-semibold mb-1">API Key Generated!</p><p class="text-xs text-gray-400 mb-2">Check your email for details. Add this to your MCP config:</p><code class="text-xs text-green-300 bg-black/30 px-2 py-1 rounded block break-all">' + data.api_key + '</code></div>';
+      result.classList.remove('hidden');
+      showToast('API key sent to ' + email);
+    } else {
+      result.innerHTML = '<div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4 text-red-400">' + (data.error || 'Registration failed') + '</div>';
+      result.classList.remove('hidden');
+    }
+  } catch (err) {
+    result.innerHTML = '<div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4 text-red-400">Network error. Please try again.</div>';
+    result.classList.remove('hidden');
+  }
+  
+  btn.disabled = false;
+  btn.textContent = 'Generate API Key';
+}
+
+function handleUpgrade(plan) {
+  const modal = document.getElementById('upgrade-modal');
+  document.getElementById('upgrade-plan-name').textContent = plan === 'starter' ? 'Starter ($29/mo)' : 'Pro ($49/mo)';
+  document.getElementById('upgrade-plan-input').value = plan;
+  document.getElementById('upgrade-result').classList.add('hidden');
+  document.getElementById('upgrade-btn').disabled = false;
+  modal.classList.remove('hidden');
+}
+
+function hideUpgrade() {
+  document.getElementById('upgrade-modal').classList.add('hidden');
+}
+
+async function handleUpgradeSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('upgrade-email').value;
+  const plan = document.getElementById('upgrade-plan-input').value;
+  const btn = document.getElementById('upgrade-btn');
+  const result = document.getElementById('upgrade-result');
+  
+  btn.disabled = true;
+  btn.textContent = 'Generating payment link...';
+  
+  try {
+    const res = await fetch('/api/upgrade', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, plan })
+    });
+    const data = await res.json();
+    
+    if (data.payment_url) {
+      result.innerHTML = '<div class="bg-green-500/10 border border-green-500/20 rounded-lg p-4"><p class="text-green-400 font-semibold mb-2">Payment Link Ready!</p><p class="text-xs text-gray-400 mb-3">Complete payment to activate your upgrade. Your API key will be auto-provisioned.</p><a href="' + data.payment_url + '" target="_blank" class="inline-block w-full py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-center font-semibold transition text-sm">Pay ' + data.price + ' via Razorpay</a></div>';
+      result.classList.remove('hidden');
+    } else {
+      result.innerHTML = '<div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4 text-red-400">' + (data.error || 'Failed to generate link') + '</div>';
+      result.classList.remove('hidden');
+    }
+  } catch (err) {
+    result.innerHTML = '<div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4 text-red-400">Network error.</div>';
+    result.classList.remove('hidden');
+  }
+  
+  btn.disabled = false;
+  btn.textContent = 'Get Payment Link';
+}
+
+// Intersection observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Close modals on escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { hideSignup(); hideUpgrade(); }
+});
+
+// Close modals on backdrop click
+['signup-modal', 'upgrade-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', (e) => {
+    if (e.target.id === id) {
+      if (id === 'signup-modal') hideSignup();
+      else hideUpgrade();
+    }
+  });
+});
+</script>
+</body>
+</html>
